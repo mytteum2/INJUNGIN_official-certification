@@ -1,0 +1,536 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  STAFF
+  ADMIN
+}
+
+enum AdminProductChangeKind {
+  CATEGORY
+  PRODUCT
+  VARIANT
+  DELETE_PRODUCT
+}
+
+enum AdminProductChangeStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMING
+  PAID
+  SHIPPING
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum VerificationPurpose {
+  SIGNUP
+  ACCOUNT_RECOVERY
+  PASSWORD_RESET
+  ADMIN_LOGIN
+}
+
+enum ShipmentTrackingStatus {
+  PREPARING
+  PICKED_UP
+  LEFT_JEJU
+  IN_TRANSIT_SEA
+  ARRIVED_MAINLAND
+  HUB_PROCESSING
+  OUT_FOR_DELIVERY
+  DELIVERED
+}
+
+enum ShipmentTrackingSource {
+  CARRIER_API
+  ADMIN
+}
+
+enum AccountingSettlementStatus {
+  EXPECTED
+  SETTLED
+  MISMATCH
+}
+
+enum AccountingPeriodStatus {
+  EXPECTED
+  IN_PROGRESS
+  CLOSED
+}
+
+enum AccountingExpenseKind {
+  FIXED
+  VARIABLE
+}
+
+enum AccountingExpenseCategory {
+  ADVERTISING
+  LABOR
+  RENT
+  SERVER
+  SOFTWARE
+  PACKAGING
+  LOGISTICS
+  PHOTOGRAPHY
+  DESIGN
+  OUTSOURCING
+  OTHER
+}
+
+model User {
+  id                      String                  @id @default(cuid())
+  email                   String?                 @unique
+  phone                   String?                 @unique
+  accountId               String?                 @unique
+  name                    String
+  passwordHash            String?
+  role                    Role                    @default(CUSTOMER)
+  adminLoginOtpSkip       Boolean                 @default(false)
+  createdAt               DateTime                @default(now())
+  emailVerifiedAt         DateTime?
+  phoneVerifiedAt         DateTime?
+  termsAcceptedAt         DateTime?
+  privacyAcceptedAt       DateTime?
+  age14AttestedAt         DateTime?
+  marketingConsent        Boolean                 @default(false)
+  emailConsent            Boolean                 @default(false)
+  smsConsent              Boolean                 @default(false)
+  pushConsent             Boolean                 @default(false)
+  orders                  Order[]
+  oauthAccounts           OAuthAccount[]
+  cart                    CartItem[]
+  wishlistItems           WishlistItem[]
+  reviews                 Review[]
+  questions               Question[]
+  inquiries               Inquiry[]
+  addresses               Address[]
+  requestedProductChanges AdminProductChange[]    @relation("ProductChangeRequester")
+  reviewedProductChanges  AdminProductChange[]    @relation("ProductChangeReviewer")
+  managedAdminIps         AdminAllowedIp[]
+  adminLoginHistory       AdminLoginHistory[]
+  adminActivityLogs       AdminActivityLog[]
+  accountingExpenses      AccountingExpense[]     @relation("AccountingExpenseCreator")
+  accountingAuditLogs     AccountingAuditLog[]
+  accountingBulkChanges   AccountingBulkChange[]
+  accountingPeriodCloses  AccountingPeriodClose[]
+}
+
+model AdminAllowedIp {
+  id          String   @id @default(cuid())
+  ip          String   @unique
+  description String
+  createdAt   DateTime @default(now())
+  createdById String
+  createdBy   User     @relation(fields: [createdById], references: [id], onDelete: Restrict)
+}
+
+model AdminLoginHistory {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ip          String?
+  userAgent   String
+  environment String
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+model AdminActivityLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  actor      User     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+}
+
+model AdminProductChange {
+  id            String                   @id @default(cuid())
+  kind          AdminProductChangeKind
+  payload       Json
+  status        AdminProductChangeStatus @default(PENDING)
+  requestedById String
+  requestedBy   User                     @relation("ProductChangeRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  reviewedById  String?
+  reviewedBy    User?                    @relation("ProductChangeReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime                 @default(now())
+  reviewedAt    DateTime?
+
+  @@index([status, createdAt])
+  @@index([requestedById, createdAt])
+}
+
+model OAuthAccount {
+  id                String   @id @default(cuid())
+  provider          String
+  providerAccountId String
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt         DateTime @default(now())
+  lastLoginAt       DateTime @default(now())
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  products Product[]
+}
+
+model Product {
+  id                String         @id @default(cuid())
+  slug              String         @unique
+  name              String
+  description       String
+  image             String
+  active            Boolean        @default(true)
+  categoryId        String
+  category          Category       @relation(fields: [categoryId], references: [id])
+  variants          Variant[]
+  wishlistItems     WishlistItem[]
+  reviews           Review[]
+  questions         Question[]
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  purchaseCost      Int?
+  manufacturingCost Int?
+  packagingCost     Int?
+  additionalCost    Int?
+  costEffectiveAt   DateTime?
+
+  @@index([categoryId, active])
+}
+
+model Variant {
+  id                String      @id @default(cuid())
+  sku               String      @unique
+  label             String
+  price             Int
+  inventory         Inventory?
+  active            Boolean     @default(true)
+  productId         String
+  product           Product     @relation(fields: [productId], references: [id])
+  purchaseCost      Int?
+  manufacturingCost Int?
+  packagingCost     Int?
+  additionalCost    Int?
+  costEffectiveAt   DateTime?
+  cartItems         CartItem[]
+  orderItems        OrderItem[]
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   Variant @relation(fields: [variantId], references: [id])
+  quantity  Int
+
+  @@unique([userId, variantId])
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@index([productId])
+}
+
+model Address {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipient       String
+  phone           String
+  postalCode      String
+  address         String
+  deliveryRequest String   @default("")
+  isDefault       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  @@index([userId, isDefault])
+}
+
+model Order {
+  id                            String           @id @default(cuid())
+  userId                        String
+  user                          User             @relation(fields: [userId], references: [id])
+  status                        OrderStatus      @default(PENDING)
+  amount                        Int
+  shippingFee                   Int
+  freeShippingThresholdSnapshot Int              @default(50000)
+  discountAmount                Int              @default(0)
+  couponAmount                  Int              @default(0)
+  pointUsed                     Int              @default(0)
+  costSnapshotComplete          Boolean          @default(false)
+  recipient                     String
+  phone                         String
+  postalCode                    String
+  address                       String
+  deliveryRequest               String           @default("")
+  createdAt                     DateTime         @default(now())
+  confirmationKey               String?          @unique
+  confirmationStartedAt         DateTime?
+  requestKey                    String           @unique
+  expiresAt                     DateTime
+  items                         OrderItem[]
+  payment                       Payment?
+  shipment                      Shipment?
+  accounting                    OrderAccounting?
+
+  @@index([userId, createdAt])
+  @@index([status, expiresAt])
+}
+
+model OrderItem {
+  id                        String    @id @default(cuid())
+  orderId                   String
+  order                     Order     @relation(fields: [orderId], references: [id])
+  variantId                 String
+  variant                   Variant   @relation(fields: [variantId], references: [id])
+  name                      String
+  sku                       String
+  label                     String
+  price                     Int
+  quantity                  Int
+  purchaseCostSnapshot      Int?
+  manufacturingCostSnapshot Int?
+  packagingCostSnapshot     Int?
+  additionalCostSnapshot    Int?
+  costEffectiveAtSnapshot   DateTime?
+  categoryNameSnapshot      String?
+}
+
+model Payment {
+  id                        String                     @id @default(cuid())
+  orderId                   String                     @unique
+  order                     Order                      @relation(fields: [orderId], references: [id])
+  paymentKey                String                     @unique
+  amount                    Int
+  method                    String
+  approvedAt                DateTime
+  estimatedFee              Int?
+  actualFee                 Int?
+  estimatedSettlementAmount Int?
+  actualSettlementAmount    Int?
+  settledAt                 DateTime?
+  settlementStatus          AccountingSettlementStatus @default(EXPECTED)
+}
+
+model PaymentFeeRule {
+  id              String   @id @default(cuid())
+  method          String   @unique
+  rateBasisPoints Int
+  fixedFee        Int      @default(0)
+  updatedAt       DateTime @updatedAt
+}
+
+model OrderAccounting {
+  id                   String   @id @default(cuid())
+  orderId              String   @unique
+  order                Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actualShippingCost   Int?
+  jejuShippingCost     Int      @default(0)
+  remoteShippingCost   Int      @default(0)
+  returnShippingCost   Int      @default(0)
+  exchangeShippingCost Int      @default(0)
+  platformFee          Int      @default(0)
+  otherVariableCost    Int      @default(0)
+  refundedAmount       Int      @default(0)
+  refundCostReturned   Int      @default(0)
+  updatedAt            DateTime @updatedAt
+}
+
+model AccountingExpense {
+  id          String                    @id @default(cuid())
+  name        String
+  category    AccountingExpenseCategory
+  kind        AccountingExpenseKind
+  amount      Int
+  occurredAt  DateTime
+  recurring   Boolean                   @default(false)
+  memo        String                    @default("")
+  createdById String
+  createdBy   User                      @relation("AccountingExpenseCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt   DateTime                  @default(now())
+
+  @@index([occurredAt, category])
+}
+
+model AccountingAuditLog {
+  id         String   @id @default(cuid())
+  actorId    String
+  actor      User     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  entityType String
+  entityId   String
+  field      String
+  oldValue   Int?
+  newValue   Int?
+  oldText    String?
+  newText    String?
+  reason     String
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+}
+
+model AccountingBulkChange {
+  id          String    @id @default(cuid())
+  actorId     String
+  actor       User      @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  kind        String
+  scope       String
+  description String
+  payload     Json
+  status      String    @default("PREVIEW")
+  expiresAt   DateTime
+  appliedAt   DateTime?
+  revertedAt  DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+}
+
+model AccountingPeriodClose {
+  id         String                 @id @default(cuid())
+  month      String                 @unique
+  status     AccountingPeriodStatus @default(EXPECTED)
+  snapshot   Json?
+  closedById String?
+  closedBy   User?                  @relation(fields: [closedById], references: [id], onDelete: Restrict)
+  closedAt   DateTime?
+  updatedAt  DateTime               @updatedAt
+}
+
+model AccountingShippingPolicy {
+  id              String   @id
+  baseFee         Int      @default(3500)
+  freeThreshold   Int      @default(50000)
+  jejuSurcharge   Int      @default(0)
+  remoteSurcharge Int      @default(0)
+  returnFee       Int      @default(0)
+  exchangeFee     Int      @default(0)
+  updatedAt       DateTime @updatedAt
+}
+
+model Shipment {
+  id              String                  @id @default(cuid())
+  orderId         String                  @unique
+  order           Order                   @relation(fields: [orderId], references: [id])
+  carrier         String
+  trackingNumber  String
+  shippedAt       DateTime?
+  deliveredAt     DateTime?
+  trackingStatus  ShipmentTrackingStatus  @default(PREPARING)
+  lastTrackedAt   DateTime?
+  trackingErrorAt DateTime?
+  events          ShipmentTrackingEvent[]
+}
+
+model ShipmentTrackingEvent {
+  id          String                 @id @default(cuid())
+  shipmentId  String
+  shipment    Shipment               @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  eventKey    String                 @unique
+  status      ShipmentTrackingStatus
+  location    String?
+  description String
+  occurredAt  DateTime
+  source      ShipmentTrackingSource @default(CARRIER_API)
+
+  @@index([shipmentId, occurredAt])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  rating    Int
+  content   String
+  images    String[] @default([])
+  hidden    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  content   String
+  answer    String?
+  createdAt DateTime @default(now())
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String
+  content   String
+  answer    String?
+  createdAt DateTime @default(now())
+}
+
+model Inventory {
+  variantId String   @id
+  variant   Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  stock     Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model RequestLimit {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime
+}
+
+model VerificationCode {
+  id          String              @id @default(cuid())
+  contactHash String
+  purpose     VerificationPurpose
+  codeHash    String
+  attempts    Int                 @default(0)
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  createdAt   DateTime            @default(now())
+
+  @@index([contactHash, purpose, createdAt])
+  @@index([expiresAt])
+}

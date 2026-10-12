@@ -1,0 +1,6 @@
+import { pageUser } from '@/lib/page-user';
+import { db } from '@/lib/db';
+import { ActionForm } from '@/components/action-form';
+import { BackButton } from '@/components/back-button';
+export const dynamic = 'force-dynamic';
+export default async function Page({ searchParams }: { searchParams: Promise<{ mode?: string }> }) { const { mode } = await searchParams; const isBulk = mode === 'bulk'; const user = await pageUser(); const inquiries = await db.inquiry.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' } }); return <><BackButton fallbackHref="/mypage"/><h1>{isBulk ? '대량구매 문의' : '1:1 문의'}</h1>{isBulk && <p>B2B 상담을 위해 상품, 희망 수량, 희망 납기와 사업자 유형을 문의 내용에 적어 주세요.</p>}<ActionForm endpoint="/api/shop/inquiry" fields={[{ name: 'title', label: '제목', value: isBulk ? '[대량구매 문의] ' : '' }, { name: 'content', label: '문의 내용', type: 'textarea' }]} label="문의 등록"/><section id="history" className="section"><h2>문의내역 확인</h2>{inquiries.length === 0 && <p>등록된 문의가 없습니다.</p>}{inquiries.map(i => <article key={i.id} className="panel"><p className="muted">{i.createdAt.toLocaleDateString('ko-KR')}</p><h3>{i.title}</h3><p>{i.content}</p><p>답변: {i.answer ?? '답변 준비 중'}</p></article>)}</section></>; }
