@@ -279,24 +279,24 @@ a:focus-visible,button:focus-visible{outline-color:var(--brand)}
 
 /* 2. Hero Carousel Slider */
 .samda-hero-slider{position:relative;margin:0 0 32px;border-radius:20px;overflow:hidden;background:#fbfaf5;border:1px solid #e9eee7;box-shadow:0 8px 24px rgba(37,54,45,0.05)}
-.samda-hero-slides{position:relative;min-height:440px}
-.samda-hero-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 0.35s ease-in-out;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:44px 52px;gap:36px;will-change:opacity}
+.samda-hero-slides{position:relative;min-height:440px;overflow:hidden}
+.samda-hero-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 0.35s ease-in-out;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:36px 48px;gap:32px;will-change:opacity}
 .samda-hero-slide.active{opacity:1;pointer-events:auto;z-index:2}
 .samda-hero-content{min-width:0}
-.samda-hero-pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:0.5px;margin-bottom:14px}
+.samda-hero-pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:0.5px;margin-bottom:12px}
 .samda-hero-pill.orange{background:#fff0e3;color:var(--orange)}
 .samda-hero-pill.green{background:#e7efe8;color:var(--green)}
 .samda-hero-pill.gold{background:#fdf2d8;color:#926815}
-.samda-hero-title{font-size:clamp(30px,3.8vw,44px);line-height:1.3;letter-spacing:-1.6px;margin:0 0 16px;color:#1e3529}
-.samda-hero-desc{color:#57665c;font-size:15px;line-height:1.75;margin:0 0 26px}
+.samda-hero-title{font-size:clamp(26px,3.2vw,38px);line-height:1.28;letter-spacing:-1.2px;margin:0 0 12px;color:#1e3529}
+.samda-hero-desc{color:#57665c;font-size:14px;line-height:1.65;margin:0 0 20px;max-width:520px;word-break:keep-all}
 .samda-hero-actions{display:flex;gap:14px;align-items:center}
-.samda-hero-btn{background:var(--green);color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px;display:inline-block;transition:background 0.2s,transform 0.2s;will-change:transform}
+.samda-hero-btn{background:var(--green);color:white;padding:11px 22px;border-radius:8px;font-weight:700;font-size:14px;display:inline-block;transition:background 0.2s,transform 0.2s;will-change:transform}
 .samda-hero-btn:hover{background:#183628;text-decoration:none;transform:translateY(-1px)}
 .samda-hero-link{color:var(--green);font-weight:700;font-size:14px}
 .samda-hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
-.samda-hero-img-wrap{width:100%;max-width:440px;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.07);background:white}
-.samda-hero-img{display:block;width:100%;height:auto;object-fit:cover}
-.samda-hero-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;background:white;border-top:1px solid #eef2ec}
+.samda-hero-img-wrap{width:100%;max-width:440px;height:310px;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.07);background:white;display:flex;align-items:center;justify-content:center}
+.samda-hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.samda-hero-controls{position:relative;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;background:white;border-top:1px solid #eef2ec}
 .samda-hero-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .samda-hero-tab{padding:8px 14px;border-radius:6px;border:1px solid #e0e7df;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s}
 .samda-hero-tab .tab-num{color:var(--green);margin-right:4px}
@@ -308,11 +308,16 @@ a:focus-visible,button:focus-visible{outline-color:var(--brand)}
 .samda-hero-pager{font-size:12px;color:var(--muted);font-weight:700;min-width:40px;text-align:center}
 
 @media(max-width:850px){
-  .samda-hero-slides{min-height:560px}
-  .samda-hero-slide{grid-template-columns:1fr;padding:28px 20px 24px;gap:20px;align-content:start}
-  .samda-hero-title{font-size:26px}
-  .samda-hero-controls{flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px}
-  .samda-hero-tabs{justify-content:center}
+  .samda-hero-slides{min-height:500px}
+  .samda-hero-slide{grid-template-columns:1fr;padding:24px 20px 20px;gap:16px;align-content:start}
+  .samda-hero-title{font-size:22px;margin-bottom:8px}
+  .samda-hero-desc{font-size:13px;line-height:1.5;margin-bottom:14px}
+  .samda-hero-btn{padding:9px 18px;font-size:13px}
+  .samda-hero-visual{width:100%;display:flex;justify-content:center}
+  .samda-hero-img-wrap{max-width:100%;height:180px}
+  .samda-hero-controls{flex-direction:column;align-items:stretch;gap:10px;padding:10px 14px}
+  .samda-hero-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;justify-content:flex-start}
+  .samda-hero-tab{padding:6px 10px;font-size:11px;white-space:nowrap;flex-shrink:0}
   .samda-hero-nav{justify-content:center}
 }
 
