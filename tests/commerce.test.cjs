@@ -73,6 +73,7 @@ const adminRouteDependencies=()=>{
  '@/lib/admin-ip':{clientIp:()=>null,normalizeIp:()=>null},
  '@/lib/admin-product-changes':{requestOrApplyProductChange:async()=>({approved:true}),reviewProductChange:async()=>{}},
  '@/lib/admin-activity':{AdminActivityLogError:class extends Error{},recordAdminActivity:async data=>{activities.push(data);}},
+ '@/lib/catalog':{clearCatalogCache:()=>{}},
  'node:net':require('node:net'),
  zod,
  activities,
@@ -827,6 +828,7 @@ test('admin can manually correct shipment stages and records an audit event',asy
   '@/lib/admin-ip':{clientIp:()=>null,normalizeIp:()=>null},
   '@/lib/admin-product-changes':{requestOrApplyProductChange:async()=>({approved:true}),reviewProductChange:async()=>{}},
   '@/lib/admin-activity':{AdminActivityLogError:class extends Error{},recordAdminActivity:async()=>{}},
+  '@/lib/catalog':{clearCatalogCache:()=>{}},
   'node:crypto':require('node:crypto'),
   zod,
  });

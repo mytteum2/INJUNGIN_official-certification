@@ -8,6 +8,7 @@ import { reconcilePayment } from '@/lib/payment-service';
 import { cancelOrder, serial } from '@/lib/commerce';
 import { requestOrApplyProductChange, reviewProductChange } from '@/lib/admin-product-changes';
 import { AdminActivityLogError, recordAdminActivity } from '@/lib/admin-activity';
+import { clearCatalogCache } from '@/lib/catalog';
 const trackingStatusDescriptions = {
     PREPARING: '관리자가 상품 준비 상태로 수정했습니다.',
     PICKED_UP: '관리자가 택배사 집하 완료로 수정했습니다.',
@@ -41,23 +42,27 @@ export async function POST(request: Request, { params }: {
             recordAdminActivity({ actorId: actor.id, ...activity });
         if (action === 'category') {
             const result = await requestOrApplyProductChange(actor.role, actor.id, 'CATEGORY', raw);
+            if (result.approved) clearCatalogCache();
             await recordActivity({ action: result.approved ? '카테고리 추가/수정' : '카테고리 변경 승인 요청', entityType: 'CATEGORY', entityId: typeof raw?.id === 'string' ? raw.id : undefined, summary: result.approved ? '카테고리 정보를 저장했습니다.' : '카테고리 변경 승인 요청을 등록했습니다.' });
             return NextResponse.json({ ok: true, message: result.approved ? '카테고리를 저장했습니다.' : '최고관리자 승인 요청을 등록했습니다.' });
         }
         else if (action === 'product') {
             const result = await requestOrApplyProductChange(actor.role, actor.id, 'PRODUCT', raw);
+            if (result.approved) clearCatalogCache();
             const operation = typeof raw?.id === 'string' ? '수정' : '추가';
             await recordActivity({ action: result.approved ? `상품 ${operation}` : '상품 변경 승인 요청', entityType: 'PRODUCT', entityId: typeof raw?.id === 'string' ? raw.id : undefined, summary: result.approved ? `상품 정보를 ${operation}했습니다.` : '상품 변경 승인 요청을 등록했습니다.' });
             return NextResponse.json({ ok: true, message: result.approved ? '상품 정보를 저장했습니다.' : '최고관리자 상품 승인 요청을 등록했습니다.' });
         }
         else if (action === 'variant') {
             const result = await requestOrApplyProductChange(actor.role, actor.id, 'VARIANT', raw);
+            if (result.approved) clearCatalogCache();
             const operation = typeof raw?.id === 'string' ? '수정' : '추가';
             await recordActivity({ action: result.approved ? `상품 옵션 ${operation}` : '상품 옵션 변경 승인 요청', entityType: 'VARIANT', entityId: typeof raw?.id === 'string' ? raw.id : undefined, summary: result.approved ? `상품 옵션을 ${operation}했습니다.` : '상품 옵션 변경 승인 요청을 등록했습니다.' });
             return NextResponse.json({ ok: true, message: result.approved ? '상품 옵션을 저장했습니다.' : '최고관리자 옵션 승인 요청을 등록했습니다.' });
         }
         else if (action === 'delete-product') {
             const result = await requestOrApplyProductChange(actor.role, actor.id, 'DELETE_PRODUCT', raw);
+            if (result.approved) clearCatalogCache();
             await recordActivity({ action: result.approved ? '상품 삭제' : '상품 삭제 승인 요청', entityType: 'PRODUCT', entityId: typeof raw?.id === 'string' ? raw.id : undefined, summary: result.approved ? '상품을 삭제했습니다.' : '상품 삭제 승인 요청을 등록했습니다.' });
             return NextResponse.json({ ok: true, message: result.approved ? '상품을 삭제했습니다.' : '최고관리자 삭제 승인 요청을 등록했습니다.' });
         }
@@ -164,10 +169,12 @@ export async function POST(request: Request, { params }: {
         else if (action === 'product-approve') {
             const data = z.object({ requestId: z.string().min(1), approved: z.boolean() }).parse(raw);
             await reviewProductChange(data.requestId, data.approved, actor.id);
+            if (data.approved) clearCatalogCache();
         }
         else if (action === 'bulk-product-active') {
             const data = z.object({ active: z.boolean(), confirm: z.literal(true) }).parse(raw);
             const result = await db.product.updateMany({ where: { active: !data.active }, data: { active: data.active } });
+            clearCatalogCache();
             await recordActivity({
                 action: data.active ? '전 상품 판매 활성' : '전 상품 판매 비활성',
                 entityType: 'PRODUCT',

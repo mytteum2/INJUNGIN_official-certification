@@ -6,19 +6,35 @@ import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
+let cachedReviews: { data: any[]; expiresAt: number } | null = null;
+
+async function getHomeReviews() {
+  if (!process.env.DATABASE_URL) return [];
+  const now = Date.now();
+  if (cachedReviews && cachedReviews.expiresAt > now) {
+    return cachedReviews.data;
+  }
+  try {
+    const list = await db.review.findMany({
+      where: { hidden: false },
+      include: { product: true },
+      orderBy: { createdAt: 'desc' },
+      take: 4,
+    });
+    cachedReviews = { data: list, expiresAt: now + 60_000 };
+    return list;
+  } catch {
+    return [];
+  }
+}
+
 export default async function HomePage() {
-  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+  const [products, categories, reviews] = await Promise.all([
+    getProducts(),
+    getCategories(),
+    getHomeReviews(),
+  ]);
   const popular = await popularProducts(products);
-  const reviews = process.env.DATABASE_URL
-    ? await db.review
-        .findMany({
-          where: { hidden: false },
-          include: { product: true },
-          orderBy: { createdAt: 'desc' },
-          take: 4,
-        })
-        .catch(() => [])
-    : [];
 
   const bestProducts = popular.slice(0, 4);
   const mdPickProducts = products.slice(0, 4);
@@ -147,7 +163,7 @@ export default async function HomePage() {
           <video
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             poster="/images/products/peanut-story.webp"
             aria-label="제주 땅콩버터 소개 영상"
           >

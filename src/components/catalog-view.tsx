@@ -13,15 +13,20 @@ export function ProductArt({
   name: string;
   detail?: boolean;
 }) {
+  const isImage = image.startsWith('https://') || image.startsWith('/images/');
+  const isSvg = image.endsWith('.svg');
+
   return (
     <div className={'samda-card-art' + (detail ? ' samda-detail-art' : '')}>
-      {image.startsWith('https://') || image.startsWith('/images/') ? (
+      {isImage ? (
         <Image
           src={image}
           alt={name}
-          width={detail ? 700 : 380}
-          height={detail ? 700 : 380}
-          unoptimized
+          width={detail ? 640 : 340}
+          height={detail ? 640 : 340}
+          sizes={detail ? '(max-width: 768px) 100vw, 500px' : '(max-width: 768px) 50vw, 280px'}
+          loading={detail ? 'eager' : 'lazy'}
+          unoptimized={isSvg}
           className="samda-product-img"
         />
       ) : (
