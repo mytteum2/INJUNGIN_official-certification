@@ -69,6 +69,7 @@ export default async function Page({
   return <>
   <BackButton />
   <TrackingExperience
+    key={demo === '1' ? 'demo' : `lookup-${initialQuery}`}
     initialQuery={initialQuery}
     canAutoLookup={Boolean(session?.user?.id)}
     initialData={initialData}

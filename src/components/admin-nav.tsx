@@ -7,7 +7,7 @@ type Item = { slug: string; label: string; adminOnly?: boolean };
 type Group = { title: string; items: Item[]; adminOnly?: boolean };
 
 const groups: Group[] = [
-  { title: '홈', items: [{ slug: '', label: '대시보드' }] },
+  { title: '홈', items: [{ slug: '', label: '대시보드' }, { slug: 'account', label: '내 계정' }] },
   {
     title: '상품 · 주문 · 배송',
     items: [

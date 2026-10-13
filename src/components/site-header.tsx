@@ -15,7 +15,9 @@ export async function SiteHeader() {
       - (secondIndex < 0 ? categoryOrder.length : secondIndex);
   });
   const user = session?.user?.id
-    ? await db.user.findUnique({ where: { id: session.user.id }, select: { role: true } })
+    ? await db.user
+        .findUnique({ where: { id: session.user.id }, select: { role: true } })
+        .catch(() => null)
     : null;
 
   return <>

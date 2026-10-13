@@ -41,6 +41,14 @@ export default async function Page() {
   return <>
     <h1>상품 관리</h1>
     {user.role === 'STAFF' && <p className="notice">상품·카테고리·옵션 변경은 최고관리자 승인 후 적용됩니다. 재고 수량은 재고 관리에서 직접 조정할 수 있습니다.</p>}
+    {user.role === 'ADMIN' && <section className="admin-card">
+      <h2>전 상품 판매 일괄 변경</h2>
+      <p className="muted">전체 상품의 판매 상태를 한 번에 바꿉니다. 현재 판매 중 {products.filter(p => p.active).length}개 · 비활성 {products.filter(p => !p.active).length}개</p>
+      <div className="admin-approval-actions">
+        <ActionForm endpoint="/api/admin/bulk-product-active" hidden={{ active: true, confirm: true }} fields={[]} label="전 상품 판매 활성" confirmMessage="모든 상품을 판매 활성 상태로 변경할까요?" />
+        <ActionForm endpoint="/api/admin/bulk-product-active" hidden={{ active: false, confirm: true }} fields={[]} label="전 상품 판매 비활성" confirmMessage="모든 상품을 판매 비활성 상태로 변경할까요? 고객이 상품을 구매할 수 없게 됩니다." />
+      </div>
+    </section>}
     <section className="admin-card">
       <h2>{user.role === 'ADMIN' ? '상품 변경 승인 요청' : '내 상품 변경 요청'}</h2>
       {!changes.length && <p className="admin-empty">{user.role === 'ADMIN' ? '승인 대기 요청이 없습니다.' : '등록한 변경 요청이 없습니다.'}</p>}

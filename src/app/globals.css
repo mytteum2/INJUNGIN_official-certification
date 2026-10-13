@@ -265,3 +265,414 @@ a:focus-visible,button:focus-visible{outline-color:var(--brand)}
 .brand-story-closing p{color:var(--muted);margin:0 0 24px}
 @media(max-width:800px){.site-nav-category{gap:20px}.brand-story-heading{padding:20px 4px 24px}.brand-story-heading p{font-size:15px}.brand-story-banner{margin-bottom:38px;border-radius:14px}.brand-story-section,.brand-story-character{grid-template-columns:1fr;gap:26px;padding:20px 0 42px}.brand-story-copy,.brand-story-character-copy{position:static;padding:0 4px}.brand-story-poster{max-width:min(100%,440px)}.brand-story-character{padding:28px 18px}.brand-story-closing{padding:48px 8px 58px}}
 @media print{header,footer,.topbar,.receipt>.eyebrow,.receipt>button,main>.back-button{display:none!important}body,.container{background:white!important;padding:0!important;margin:0!important}.receipt{max-width:none;border:0;padding:0}}
+
+/* ==========================================================================
+   SAMDAMALL THEME STYLES (헤이피피 x 삼다몰 디자인 시스템)
+   ========================================================================== */
+
+/* 1. Breadcrumbs */
+.samda-breadcrumbs{margin:10px 0 24px;font-size:12px;color:var(--muted)}
+.samda-breadcrumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.samda-breadcrumbs li a{color:var(--muted)}
+.samda-breadcrumbs li a:hover{color:var(--green);text-decoration:none}
+.samda-breadcrumbs li[aria-current=page]{color:#25362d;font-weight:700}
+
+/* 2. Hero Carousel Slider */
+.samda-hero-slider{position:relative;margin:0 0 32px;border-radius:20px;overflow:hidden;background:#fbfaf5;border:1px solid #e9eee7;box-shadow:0 12px 34px rgba(37,54,45,0.06)}
+.samda-hero-slides{position:relative;min-height:420px;display:flex}
+.samda-hero-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 0.45s ease;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:48px 56px;gap:36px}
+.samda-hero-slide.active{position:relative;opacity:1;pointer-events:auto}
+.samda-hero-pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:0.5px;margin-bottom:14px}
+.samda-hero-pill.orange{background:#fff0e3;color:var(--orange)}
+.samda-hero-pill.green{background:#e7efe8;color:var(--green)}
+.samda-hero-pill.gold{background:#fdf2d8;color:#926815}
+.samda-hero-title{font-size:clamp(32px,4vw,46px);line-height:1.3;letter-spacing:-1.6px;margin:0 0 16px;color:#1e3529}
+.samda-hero-desc{color:#57665c;font-size:16px;line-height:1.75;margin:0 0 28px}
+.samda-hero-actions{display:flex;gap:14px;align-items:center}
+.samda-hero-btn{background:var(--green);color:white;padding:13px 26px;border-radius:8px;font-weight:700;font-size:15px;display:inline-block;transition:all 0.2s}
+.samda-hero-btn:hover{background:#183628;text-decoration:none;transform:translateY(-1px)}
+.samda-hero-link{color:var(--green);font-weight:700;font-size:14px}
+.samda-hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.samda-hero-img-wrap{width:100%;max-width:440px;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,0.08);background:white}
+.samda-hero-img-wrap img{display:block;width:100%;height:auto;object-fit:cover}
+.samda-hero-floating-badge{position:absolute;bottom:14px;right:14px;background:rgba(255,255,255,0.95);backdrop-filter:blur(6px);padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;color:var(--green);border:1px solid #d8e2d7;box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.samda-hero-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;background:white;border-top:1px solid #eef2ec}
+.samda-hero-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.samda-hero-tab{padding:8px 14px;border-radius:6px;border:1px solid #e0e7df;background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.samda-hero-tab.active{background:var(--green);color:white;border-color:var(--green)}
+.samda-hero-nav{display:flex;align-items:center;gap:10px}
+.samda-hero-prev,.samda-hero-next{width:32px;height:32px;border-radius:50%;background:#f5f7f4;color:#25362d;border:1px solid #dce4dc;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-size:12px}
+.samda-hero-prev:hover,.samda-hero-next:hover{background:var(--green);color:white}
+.samda-hero-pager{font-size:12px;color:var(--muted);font-weight:700;min-width:40px;text-align:center}
+
+@media(max-width:850px){
+  .samda-hero-slide{grid-template-columns:1fr;padding:32px 24px 28px;gap:24px}
+  .samda-hero-title{font-size:28px}
+  .samda-hero-controls{flex-direction:column;align-items:stretch;gap:12px}
+  .samda-hero-tabs{justify-content:center}
+  .samda-hero-nav{justify-content:center}
+}
+
+/* 3. Circular Category Quick Menu */
+.samda-quick-categories{margin:36px 0 28px}
+.samda-quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.samda-quick-item{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 8px;border-radius:14px;background:white;border:1px solid #e9ede8;transition:all 0.2s ease}
+.samda-quick-item:hover{transform:translateY(-3px);border-color:#254b3b;box-shadow:0 8px 20px rgba(37,75,59,0.08);text-decoration:none}
+.samda-quick-icon{width:56px;height:56px;border-radius:50%;background:#f5f8f4;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:10px;transition:background 0.2s}
+.samda-quick-item:hover .samda-quick-icon{background:#e7efe8}
+.samda-quick-name{font-size:13px;font-weight:700;color:#25362d}
+.samda-quick-item.highlight{background:#fffbf2;border-color:#f6ddb2}
+.samda-quick-item.highlight .samda-quick-icon{background:#fdefd3}
+
+@media(max-width:768px){
+  .samda-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .samda-quick-icon{width:46px;height:46px;font-size:22px}
+  .samda-quick-name{font-size:12px}
+}
+
+/* 4. Trust Bar (4 Pillars) */
+.samda-trust-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:24px;background:#f8f9f7;border-radius:14px;border:1px solid #e5ebe4;margin:28px 0 44px}
+.samda-trust-item{display:flex;align-items:center;gap:14px}
+.samda-trust-icon{font-size:26px;flex-shrink:0}
+.samda-trust-text strong{display:block;font-size:14px;color:#20372a;margin-bottom:2px}
+.samda-trust-text p{margin:0;font-size:12px;color:var(--muted)}
+
+@media(max-width:850px){
+  .samda-trust-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:16px}
+}
+@media(max-width:500px){
+  .samda-trust-bar{grid-template-columns:1fr;gap:12px}
+}
+
+/* 5. Section Headers */
+.samda-home-section{margin:54px 0}
+.samda-home-section.samda-bg-soft{background:#f9faf8;padding:44px 28px;border-radius:20px;border:1px solid #edf1eb}
+.samda-section-header{text-align:center;max-width:680px;margin:0 auto 36px}
+.samda-section-eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--orange);display:block;margin-bottom:6px}
+.samda-section-title{font-size:clamp(24px,3vw,32px);letter-spacing:-1px;margin:0 0 10px;color:#1e3529}
+.samda-section-desc{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.samda-section-more{text-align:center;margin-top:28px}
+.samda-more-btn{display:inline-block;padding:11px 28px;border-radius:99px;border:1px solid #ccd6cb;color:#25362d;font-size:13px;font-weight:700;background:white;transition:all 0.2s}
+.samda-more-btn:hover{background:var(--green);color:white;border-color:var(--green);text-decoration:none}
+
+.samda-category-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;border-bottom:2px solid #254b3b;padding-bottom:12px}
+.samda-category-title-group{display:flex;align-items:center;gap:10px}
+.samda-category-tag{background:var(--green);color:white;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:1px}
+.samda-category-header h2{margin:0;font-size:22px;color:#1e3529}
+.samda-category-more-link{font-size:13px;color:var(--muted);font-weight:600}
+.samda-category-more-link:hover{color:var(--green)}
+
+/* 6. Product Cards (Samdamall 4-Column Grid) */
+.samda-grid,.samda-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.samda-product-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:white;border:1px solid #e7ebe5;transition:all 0.25s ease;position:relative}
+.samda-product-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(37,54,45,0.09);border-color:#254b3b;text-decoration:none}
+.samda-card-link{display:flex;flex-direction:column;height:100%;color:inherit}
+.samda-card-link:hover{text-decoration:none}
+.samda-card-thumb-wrap{position:relative;background:#f5f6f2;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.samda-card-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.samda-product-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s}
+.samda-product-card:hover .samda-product-img{transform:scale(1.04)}
+.samda-product-fallback{font-size:72px}
+.samda-detail-art{height:100%;font-size:140px}
+.samda-best-rank,.samda-ranking-badge{position:absolute;top:10px;left:10px;background:var(--green);color:white;font-weight:900;font-size:12px;padding:4px 9px;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,0.15);z-index:2;letter-spacing:0.5px}
+.samda-card-badges{position:absolute;top:10px;right:10px;display:flex;gap:4px;z-index:2}
+.samda-badge.soldout{background:#be3838;color:white}
+.samda-card-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.samda-card-brand{font-size:11px;font-weight:800;color:var(--orange);letter-spacing:0.5px;margin-bottom:4px}
+.samda-card-category{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.samda-card-title{font-size:15px;font-weight:700;color:#20372a;line-height:1.4;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+.samda-card-spec{font-size:12px;color:var(--muted);margin:0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.samda-card-desc{font-size:12px;color:var(--muted);margin:0 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.samda-card-price-row{margin-top:auto;display:flex;align-items:baseline;gap:6px;padding-top:10px;border-top:1px solid #f0f3ee}
+.samda-card-price{font-size:18px;font-weight:900;color:var(--green)}
+.samda-card-unit{font-size:11px;color:var(--muted)}
+.samda-soldout-label{font-size:13px;font-weight:700;color:#b23b3b}
+.samda-card-reviews,.samda-card-rate-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:8px}
+.samda-review-stars,.samda-card-stars{color:#f59e0b;letter-spacing:1px}
+.samda-review-count,.samda-card-review-count{color:#798c81}
+
+@media(max-width:900px){
+  .samda-grid,.samda-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .samda-card-title{font-size:14px;min-height:38px}
+}
+@media(max-width:480px){
+  .samda-grid,.samda-product-grid{gap:12px}
+  .samda-card-body{padding:12px}
+}
+
+/* 7. Catalog View (Category & List page) */
+.samda-catalog-page{margin:10px 0 40px}
+.samda-category-banner{background:linear-gradient(135deg,#eef4ee 0%,#fdf9f0 100%);border-radius:18px;padding:36px 40px;margin-bottom:30px;border:1px solid #e1e9df}
+.samda-category-banner h1{font-size:clamp(26px,3.5vw,36px);margin:0 0 10px;color:#1e3529}
+.samda-category-banner p{font-size:15px;color:#536459;margin:0 0 16px}
+.samda-banner-badges{display:flex;gap:8px;flex-wrap:wrap}
+.samda-banner-badge{background:white;color:var(--green);font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px;border:1px solid #d4ded3}
+
+.samda-category-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid #e7ebe5}
+.samda-pill{padding:9px 18px;border-radius:99px;font-size:13px;font-weight:700;background:white;border:1px solid #d5ded4;color:#45564c;transition:all 0.2s}
+.samda-pill:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+.samda-pill.active{background:var(--green);color:white;border-color:var(--green)}
+
+.samda-catalog-toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#f9faf7;border-radius:10px;border:1px solid #e6ece4;margin-bottom:24px}
+.samda-count-label{font-size:13px;color:var(--muted)}
+.samda-count-label strong{color:var(--green);font-weight:800}
+.samda-sort-wrap{display:flex;align-items:center;gap:10px}
+.samda-sort-wrap label{font-size:12px;color:var(--muted);margin:0;font-weight:600}
+.samda-sort-select{padding:7px 12px;font-size:13px;border-radius:6px;width:auto}
+
+.samda-md-picks-section{margin:36px 0 46px;padding:30px;background:#fffdf7;border-radius:18px;border:1px solid #f1e6ce}
+.samda-md-banner-card{display:flex;align-items:center;gap:20px;margin-bottom:22px;background:#fff6e3;padding:16px 20px;border-radius:12px}
+.samda-md-icon{font-size:32px}
+.samda-md-text strong{display:block;font-size:16px;color:#704f0d}
+.samda-md-text p{margin:0;font-size:13px;color:#946f23}
+
+/* 8. Media Banner on Home */
+.samda-media-banner{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;background:#254b3b;color:white;padding:50px 54px;border-radius:22px;margin:50px 0}
+.samda-media-content .samda-section-eyebrow{color:#fdb76b}
+.samda-media-content h2{color:white;font-size:clamp(26px,3.5vw,38px);line-height:1.35;margin:12px 0 16px}
+.samda-media-content p{color:#d5e5db;font-size:15px;line-height:1.8;margin:0 0 28px}
+.samda-media-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.samda-cta-btn{background:#ff961f;color:white;padding:12px 24px;border-radius:8px;font-weight:700;font-size:14px}
+.samda-cta-btn:hover{background:#ea8007;text-decoration:none}
+.samda-cta-subtle{color:#e2efe7;font-size:13px;font-weight:600}
+.samda-cta-subtle:hover{color:white}
+.samda-media-video{border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,0.3)}
+.samda-media-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+
+@media(max-width:850px){
+  .samda-media-banner{grid-template-columns:1fr;gap:26px;padding:32px 24px}
+}
+
+/* 9. Shopping Stories Cards Grid */
+.samda-story-cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.samda-story-card{background:white;border-radius:16px;overflow:hidden;border:1px solid #e6ebe4;box-shadow:0 8px 20px rgba(0,0,0,0.04);display:flex;flex-direction:column}
+.samda-story-img-wrap{position:relative;background:#fdf5e7;height:160px;display:flex;align-items:center;justify-content:center}
+.samda-story-badge{position:absolute;top:12px;left:12px;background:var(--green);color:white;font-size:10px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:1px}
+.samda-story-visual{font-size:68px}
+.samda-story-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.samda-story-cat{font-size:11px;font-weight:800;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.samda-story-body h3{font-size:17px;line-height:1.45;margin:0 0 10px;color:#20372a}
+.samda-story-body p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 16px;flex:1}
+.samda-story-link{color:var(--green);font-size:13px;font-weight:700}
+
+@media(max-width:800px){
+  .samda-story-cards-grid{grid-template-columns:1fr;gap:18px}
+}
+
+/* 10. Home Reviews Grid */
+.samda-home-reviews-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.samda-home-review-card{background:white;border-radius:14px;padding:20px;border:1px solid #e7ede5;display:flex;flex-direction:column;gap:10px}
+.samda-home-review-stars{color:#f59e0b;font-size:14px;letter-spacing:1px;display:flex;align-items:center;gap:6px}
+.samda-home-review-score{color:#25362d;font-size:12px;font-weight:800}
+.samda-home-review-prod{font-size:13px;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.samda-home-review-text{font-size:13px;color:#4d5d52;line-height:1.65;margin:0;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.samda-home-review-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);padding-top:8px;border-top:1px solid #f1f4ef}
+.samda-verified-pill{background:#edf6ee;color:#2a7541;font-weight:700;padding:2px 6px;border-radius:4px}
+.samda-empty-review-banner{grid-column:1/-1;text-align:center;padding:44px 20px;background:#f9faf7;border-radius:14px;border:1px dashed #d5ded4}
+.samda-empty-review-banner p{font-size:16px;font-weight:700;color:#254b3b;margin:0 0 6px}
+.samda-empty-review-banner span{font-size:13px;color:var(--muted)}
+
+@media(max-width:850px){
+  .samda-home-reviews-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:500px){
+  .samda-home-reviews-grid{grid-template-columns:1fr}
+}
+
+/* 11. B2B & CS Banner */
+.samda-bottom-banners{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:50px 0 20px}
+.samda-banner-card{padding:36px 32px;border-radius:18px;border:1px solid #e2e8df;display:flex;flex-direction:column}
+.samda-banner-card.b2b{background:#f4f8f4;border-color:#d7e5d7}
+.samda-banner-card.cs{background:#fffbf2;border-color:#f8e7cb}
+.samda-banner-tag{font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+.samda-banner-card.b2b .samda-banner-tag{color:var(--green)}
+.samda-banner-card.cs .samda-banner-tag{color:var(--orange)}
+.samda-banner-card h3{font-size:22px;margin:0 0 10px;color:#1e3529}
+.samda-banner-phone{font-size:32px;font-weight:900;color:var(--orange);letter-spacing:-0.5px;margin:6px 0 10px}
+.samda-banner-card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 20px;flex:1}
+.samda-banner-link{display:inline-block;padding:10px 20px;border-radius:8px;font-weight:700;font-size:13px;background:white;border:1px solid #ccd8cc;color:#25362d;align-self:flex-start}
+.samda-banner-link:hover{background:var(--green);color:white;border-color:var(--green);text-decoration:none}
+
+@media(max-width:768px){
+  .samda-bottom-banners{grid-template-columns:1fr;gap:18px}
+  .samda-banner-phone{font-size:26px}
+}
+
+/* 12. Product Detail Page (Samdamall Layout) */
+.samda-detail-page{margin:10px 0 60px}
+.samda-detail-top{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start;margin-bottom:52px}
+.samda-detail-gallery{position:sticky;top:20px}
+.samda-detail-image-box{position:relative;border-radius:18px;overflow:hidden;background:#f5f6f1;border:1px solid #e1e7de;box-shadow:0 8px 24px rgba(0,0,0,0.05)}
+.samda-detail-image-box .detail-art{height:460px;display:flex;align-items:center;justify-content:center}
+.samda-detail-badges{position:absolute;top:16px;left:16px;display:flex;gap:6px}
+.samda-badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}
+.samda-badge.origin{background:var(--green);color:white}
+.samda-badge.fresh{background:#ff961f;color:white}
+.samda-detail-gallery-notice{margin-top:14px;padding:12px 16px;background:#f8faf6;border-radius:10px;border:1px solid #e7ede5;font-size:12px;color:var(--muted)}
+
+.samda-detail-summary{display:flex;flex-direction:column}
+.samda-detail-brand{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--orange)}
+.samda-detail-title{font-size:clamp(26px,3vw,34px);letter-spacing:-1px;margin:8px 0 6px;color:#1d3326}
+.samda-detail-lead{font-size:14px;color:var(--muted);margin:0 0 20px}
+
+/* Purchase Box (Right Column of Detail) */
+.samda-purchase-box{background:white;border-radius:14px;border:1px solid #e5ebe3;padding:24px}
+.samda-spec-table{margin-bottom:18px}
+.samda-spec-row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #f0f3ee;font-size:13px}
+.samda-spec-row.highlight{background:#fafcf9;margin:0 -12px;padding:9px 12px;border-radius:6px}
+.samda-spec-label{font-weight:700;color:var(--muted)}
+.samda-spec-val{color:#25362d}
+.samda-spec-price{font-size:20px;font-weight:800;color:var(--green)}
+.samda-option-section{margin:18px 0}
+.samda-option-label{font-size:13px;font-weight:700;color:#20372a;margin-bottom:8px}
+.samda-option-select{padding:12px;font-size:14px;border-radius:8px;border:1.5px solid #254b3b;background-color:#fff}
+.samda-selected-items{margin:16px 0;display:flex;flex-direction:column;gap:10px}
+.samda-selected-row{background:#f9faf7;border:1px solid #e6ece4;border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.samda-selected-info strong{display:block;font-size:13px;color:#20372a}
+.samda-selected-unit-price{font-size:12px;color:var(--muted)}
+.samda-qty-ctrl{display:flex;align-items:center;background:white;border:1px solid #ccd5cd;border-radius:6px;overflow:hidden}
+.samda-qty-btn{width:28px;height:28px;padding:0;background:white;color:#25362d;border:0;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.samda-qty-btn:hover{background:#f0f3ee}
+.samda-qty-input{width:42px;height:28px;border:0;border-left:1px solid #e1e6df;border-right:1px solid #e1e6df;text-align:center;font-weight:700;padding:0;font-size:13px}
+.samda-selected-subtotal{text-align:right}
+.samda-subtotal-val{display:block;font-size:15px;font-weight:800;color:var(--green)}
+.samda-remove-btn{background:transparent;border:0;color:var(--muted);font-size:11px;padding:2px 0;cursor:pointer}
+.samda-remove-btn:hover{color:#b23b3b;text-decoration:underline}
+
+.samda-total-section{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;margin:18px 0;border-top:2px solid #254b3b;border-bottom:1px solid #e6ece4}
+.samda-total-label{font-size:14px;font-weight:700;color:#20372a}
+.samda-total-count{font-size:12px;color:var(--muted);font-weight:normal;margin-left:6px}
+.samda-total-price strong{font-size:26px;font-weight:900;color:var(--green)}
+
+.samda-btn-group{display:grid;grid-template-columns:1fr 1.2fr 52px;gap:10px;margin-bottom:18px}
+.samda-btn-cart{background:white;color:var(--green);border:1.5px solid var(--green);padding:14px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;transition:all 0.2s}
+.samda-btn-cart:hover{background:#edf3ee}
+.samda-btn-buy{background:var(--green);color:white;border:0;padding:14px;border-radius:8px;font-weight:800;font-size:15px;cursor:pointer;transition:all 0.2s}
+.samda-btn-buy:hover{background:#183628}
+.samda-btn-wish{display:flex;align-items:center;justify-content:center}
+.samda-btn-wish .wishlist-button{width:100%;height:100%;border-radius:8px;border:1px solid #ccd5cd;background:white;padding:0;display:flex;align-items:center;justify-content:center}
+
+.samda-shipping-bullets{margin-top:16px;padding-top:14px;border-top:1px dashed #e1e7df;display:flex;flex-direction:column;gap:6px}
+.samda-shipping-bullets p{margin:0;font-size:12px;color:var(--muted)}
+
+@media(max-width:850px){
+  .samda-detail-top{grid-template-columns:1fr;gap:28px}
+  .samda-detail-gallery{position:static}
+  .samda-detail-image-box .detail-art{height:320px}
+  .samda-btn-group{grid-template-columns:1fr 1fr}
+  .samda-btn-wish{grid-column:1/-1}
+}
+
+/* 13. Sticky Tab Navigation */
+.samda-tabs-nav{display:flex;position:sticky;top:0;z-index:10;background:white;border-bottom:2px solid #254b3b;margin:40px 0 32px}
+.samda-tab-link{flex:1;text-align:center;padding:16px 12px;font-size:14px;font-weight:700;color:#55665b;border-right:1px solid #eef2ec;transition:all 0.2s}
+.samda-tab-link:last-child{border-right:0}
+.samda-tab-link:hover{background:#f6f9f5;color:var(--green);text-decoration:none}
+.samda-tab-link.active{background:var(--green);color:white}
+
+@media(max-width:600px){
+  .samda-tab-link{padding:12px 6px;font-size:12px}
+}
+
+/* 14. Section Cards on Detail Page */
+.samda-section-card{background:white;border:1px solid #e1e7de;border-radius:16px;padding:36px;margin-bottom:36px}
+.samda-section-card-header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:2px solid #254b3b;margin-bottom:24px}
+.samda-section-card-header h2{margin:0;font-size:22px;color:#1e3529}
+.samda-header-sub{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.samda-description-text{font-size:15px;line-height:1.9;color:#33443a;margin-bottom:36px}
+
+/* Food Specification Table */
+.samda-food-info-box{margin:36px 0}
+.samda-food-info-box h3{font-size:16px;margin:0 0 14px;color:#1e3529}
+.samda-table-bordered{width:100%;border-collapse:collapse;border:1px solid #dbe2d9;font-size:13px}
+.samda-table-bordered th{background:#f6f8f5;color:#20372a;font-weight:700;padding:12px 14px;border:1px solid #dbe2d9;width:22%;vertical-align:middle;white-space:normal}
+.samda-table-bordered td{padding:12px 14px;border:1px solid #dbe2d9;color:#45564c;line-height:1.6;white-space:normal}
+
+.samda-promise-banner{display:flex;align-items:flex-start;gap:18px;background:#f3f7f2;border:1px solid #cce0d1;padding:22px 24px;border-radius:12px;margin-top:28px}
+.samda-promise-icon{font-size:36px;flex-shrink:0}
+.samda-promise-copy strong{display:block;font-size:15px;color:var(--green);margin-bottom:6px}
+.samda-promise-copy p{margin:0;font-size:13px;color:#4b5e52;line-height:1.7}
+
+/* Reviews Tab */
+.samda-review-list{display:flex;flex-direction:column;gap:14px}
+.samda-review-item{background:#f9faf7;border:1px solid #e7ede5;border-radius:12px;padding:20px}
+.samda-review-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.samda-review-stars{color:#f59e0b;font-size:15px;letter-spacing:1px}
+.samda-review-rating-num{font-size:12px;font-weight:800;color:#25362d}
+.samda-review-date{margin-left:auto;font-size:12px;color:var(--muted)}
+.samda-review-content{margin:0;font-size:14px;line-height:1.7;color:#33443a}
+.samda-empty-box{text-align:center;padding:48px 20px;background:#fafbf9;border-radius:12px;border:1px dashed #d6ded4}
+.samda-empty-box p{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--green)}
+.samda-empty-sub{font-size:13px;color:var(--muted)}
+.samda-review-form-details{margin-top:24px}
+.samda-review-write-btn{display:inline-block;padding:11px 22px;border-radius:8px;background:var(--green);color:white;font-weight:700;font-size:13px;cursor:pointer}
+.samda-review-form-wrap{background:#f9faf7;border:1px solid #e2e8df;border-radius:12px;padding:22px;margin-top:14px}
+
+/* Q&A Tab */
+.samda-qna-list{display:flex;flex-direction:column;gap:14px}
+.samda-qna-item{background:#f9faf7;border:1px solid #e7ede5;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.samda-qna-q,.samda-qna-a{display:flex;align-items:flex-start;gap:12px}
+.samda-qna-badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex-shrink:0}
+.samda-qna-badge.q{background:#254b3b;color:white}
+.samda-qna-badge.a{background:#e7efe8;color:var(--green)}
+.samda-qna-q p{margin:0;font-size:14px;font-weight:700;color:#20372a;line-height:1.6}
+.samda-qna-a p{margin:0;font-size:14px;color:#45564c;line-height:1.6}
+.samda-login-prompt{margin-top:20px;padding:16px 20px;background:#fff8e8;border:1px solid #f2d79d;border-radius:10px;text-align:center;font-size:13px;color:#6d4c13}
+.samda-prompt-link{color:var(--green);font-weight:700;margin-left:6px}
+.samda-qna-write-btn{display:inline-block;padding:11px 22px;border-radius:8px;background:var(--green);color:white;font-weight:700;font-size:13px;cursor:pointer}
+.samda-qna-form-wrap{background:#f9faf7;border:1px solid #e2e8df;border-radius:12px;padding:22px;margin-top:14px}
+
+.samda-related-section{margin:50px 0 20px}
+
+/* 15. Samdamall Footer */
+.samda-footer{background:#f7f8f6;border-top:1px solid #e1e7de;margin-top:60px;font-size:13px;color:#45564c}
+.samda-footer-inner{max-width:1200px;margin:0 auto;padding:0 22px}
+.samda-footer-top{border-bottom:1px solid #e5ebe2;padding:16px 0}
+.samda-footer-top .footer-policy-links{border-bottom:0;margin:0;padding:0;gap:12px;align-items:center}
+.samda-footer-top .footer-policy-links a{color:#45564c;font-size:13px}
+.samda-footer-top .footer-policy-links a:hover{color:var(--green);text-decoration:none}
+.samda-footer-top .footer-policy-links strong{color:#1e3529;font-weight:800}
+.samda-footer-divider{color:#cbd5c9}
+
+.samda-footer-mid{padding:44px 0 36px}
+.samda-footer-grid{display:grid;grid-template-columns:1.2fr 1.1fr 1.6fr 1fr;gap:36px}
+.samda-footer-col{display:flex;flex-direction:column}
+.samda-footer-title{font-size:14px;font-weight:900;letter-spacing:1px;color:#20372a;margin:0 0 16px;text-transform:uppercase}
+.samda-cs-phone{font-size:28px;font-weight:900;color:var(--orange);letter-spacing:-0.5px;margin-bottom:12px}
+.samda-cs-phone a{color:inherit}
+.samda-cs-phone a:hover{text-decoration:none}
+.samda-cs-hours p{margin:4px 0;font-size:12px;color:#55665b;line-height:1.6}
+.samda-cs-quick-links{display:flex;gap:8px;margin-top:16px}
+.samda-cs-btn{display:inline-block;padding:7px 14px;border-radius:6px;border:1px solid #ccd8cc;background:white;font-size:12px;font-weight:700;color:#25362d}
+.samda-cs-btn:hover{background:var(--green);color:white;border-color:var(--green);text-decoration:none}
+
+.samda-bank-subtitle{font-size:13px;color:#20372a;margin:0 0 10px}
+.samda-bank-box{background:white;border:1px solid #dfe5dc;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.samda-bank-name{font-size:12px;color:var(--muted);margin-bottom:2px}
+.samda-bank-num{font-size:18px;font-weight:900;color:var(--green);letter-spacing:0.5px}
+.samda-bank-owner{font-size:12px;color:#25362d;margin-top:2px}
+.samda-bank-notice{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+
+.samda-info-list p{margin:5px 0;font-size:12px;line-height:1.65;color:#55665b}
+.samda-ftc-link{color:var(--green);font-weight:700;margin-left:4px}
+.samda-ftc-link:hover{text-decoration:underline}
+
+.samda-footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.samda-footer-brand-text strong{display:block;font-size:18px;font-weight:900;color:var(--green);letter-spacing:-0.5px}
+.samda-footer-brand-text span{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--orange)}
+.samda-footer-slogan{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.samda-footer-tags{display:flex;gap:6px;flex-wrap:wrap}
+.samda-footer-tags span{background:#eaf0e9;color:#395444;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+
+.samda-footer-bottom{border-top:1px solid #e6ece3;padding:18px 0;background:#f2f4f0}
+.samda-footer-bottom .footer-copyright{margin:0;padding:0;border:0;font-size:12px;color:var(--muted);text-align:center}
+
+@media(max-width:1024px){
+  .samda-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+}
+@media(max-width:640px){
+  .samda-footer-grid{grid-template-columns:1fr;gap:24px}
+  .samda-cs-phone{font-size:24px}
+  .samda-footer-mid{padding:28px 0 24px}
+}
+

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { compare, hash } from 'bcryptjs';
 import { db } from '@/lib/db';
 import { currentUser } from '@/lib/security';
 import { reconcilePayment } from '@/lib/payment-service';
@@ -31,7 +32,7 @@ export async function POST(request: Request, { params }: {
             return NextResponse.json({ error: '관리자 권한이 필요합니다.' }, { status: 403 });
         }
         const { action } = await params;
-        const adminOnlyActions = ['reconcile', 'review', 'role', 'product-approve'];
+        const adminOnlyActions = ['reconcile', 'review', 'role', 'product-approve', 'bulk-product-active'];
         if (adminOnlyActions.includes(action) && actor.role !== 'ADMIN') {
             return NextResponse.json({ error: '최고관리자 권한이 필요합니다.' }, { status: 403 });
         }
@@ -163,6 +164,31 @@ export async function POST(request: Request, { params }: {
         else if (action === 'product-approve') {
             const data = z.object({ requestId: z.string().min(1), approved: z.boolean() }).parse(raw);
             await reviewProductChange(data.requestId, data.approved, actor.id);
+        }
+        else if (action === 'bulk-product-active') {
+            const data = z.object({ active: z.boolean(), confirm: z.literal(true) }).parse(raw);
+            const result = await db.product.updateMany({ where: { active: !data.active }, data: { active: data.active } });
+            await recordActivity({
+                action: data.active ? '전 상품 판매 활성' : '전 상품 판매 비활성',
+                entityType: 'PRODUCT',
+                summary: `상품 ${result.count}개를 ${data.active ? '판매 활성' : '판매 비활성'}으로 일괄 변경했습니다.`,
+            });
+            return NextResponse.json({ ok: true, message: `상품 ${result.count}개를 ${data.active ? '판매 활성' : '판매 비활성'}으로 변경했습니다.` });
+        }
+        else if (action === 'change-password') {
+            const data = z.object({
+                currentPassword: z.string().min(1).max(128),
+                newPassword: z.string().min(10).max(72).refine(value => Buffer.byteLength(value, 'utf8') <= 72),
+                confirmPassword: z.string(),
+            }).refine(value => value.newPassword === value.confirmPassword).parse(raw);
+            const account = await db.user.findUnique({ where: { id: actor.id }, select: { passwordHash: true } });
+            if (!account?.passwordHash || !(await compare(data.currentPassword, account.passwordHash)))
+                throw new Error('현재 비밀번호가 올바르지 않습니다.');
+            if (await compare(data.newPassword, account.passwordHash))
+                throw new Error('현재 비밀번호와 다른 비밀번호를 입력해 주세요.');
+            await db.user.update({ where: { id: actor.id }, data: { passwordHash: await hash(data.newPassword, 12) } });
+            await recordActivity({ action: '관리자 비밀번호 변경', entityType: 'USER', entityId: actor.id, summary: '본인 계정의 비밀번호를 변경했습니다.' });
+            return NextResponse.json({ ok: true, message: '비밀번호를 변경했습니다.' });
         }
         else if (action === 'review') {
             const data = z.object({ id: z.string(), hidden: z.boolean() }).parse(raw);
