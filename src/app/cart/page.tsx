@@ -1,8 +1,0 @@
-import Link from 'next/link';
-import { pageUser } from '@/lib/page-user';
-import { db } from '@/lib/db';
-import { won } from '@/lib/catalog';
-import { shippingFee } from '@/lib/commerce';
-import { ActionForm } from '@/components/action-form';
-export const dynamic = 'force-dynamic';
-export default async function Page() { const user = await pageUser(); const [items, shippingPolicy] = await Promise.all([db.cartItem.findMany({ where: { userId: user.id }, include: { variant: { include: { product: true, inventory: true } } } }), db.accountingShippingPolicy.findUniqueOrThrow({ where: { id: 'default' } })]); const total = items.reduce((s, i) => s + i.quantity * i.variant.price, 0); return <><h1>장바구니</h1>{items.map(i => <article key={i.id} className="panel"><Link href={'/products/' + i.variant.product.slug}><h3>{i.variant.product.name}</h3></Link><p>{i.variant.label} · {won(i.variant.price)} · 재고 {i.variant.inventory?.stock ?? 0}</p>{(!i.variant.active || !i.variant.product.active) && <p className="notice">판매 종료 상품입니다. 삭제해 주세요.</p>}<ActionForm endpoint="/api/shop/cart" hidden={{ variantId: i.variantId }} fields={[{ name: 'quantity', label: '수량 (0으로 변경하면 삭제)', type: 'number', value: i.quantity }]} label="수량 변경"/><ActionForm endpoint="/api/shop/cart" hidden={{ variantId: i.variantId, quantity: 0 }} fields={[]} label="삭제"/></article>)}{items.length ? <div className="panel soft"><p>상품 합계 {won(total)} + 배송비 {won(shippingFee(total, shippingPolicy))}</p><h2>총 {won(total + shippingFee(total, shippingPolicy))}</h2><Link className="button" href="/checkout">주문서 작성</Link></div> : <p>장바구니가 비어 있습니다. <Link href="/products">상품 둘러보기 →</Link></p>}</>; }
